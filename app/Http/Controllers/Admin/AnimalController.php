@@ -13,12 +13,14 @@ class AnimalController extends Controller
     public function index()
     {
         $animals = Animal::with('category')->latest()->paginate(10);
+
         return view('admin.animals.index', compact('animals'));
     }
 
     public function create()
     {
         $categories = Category::all();
+
         return view('admin.animals.create', compact('categories'));
     }
 
@@ -26,13 +28,13 @@ class AnimalController extends Controller
     {
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:255',
-            'species'     => 'required|string|max:255',
-            'age'         => 'required|string|max:100',
-            'gender'      => 'required|in:male,female, unknown',
+            'name' => 'required|string|max:255',
+            'species' => 'required|string|max:255',
+            'age' => 'required|string|max:100',
+            'gender' => 'required|in:male,female,unknown',
             'description' => 'required|string',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'status'      => 'required|in:available,reserved,adopted',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'status' => 'required|in:available,reserved,adopted',
         ]);
 
         if ($request->hasFile('image')) {
@@ -48,6 +50,7 @@ class AnimalController extends Controller
     public function edit(Animal $animal)
     {
         $categories = Category::all();
+
         return view('admin.animals.edit', compact('animal', 'categories'));
     }
 
@@ -55,13 +58,13 @@ class AnimalController extends Controller
     {
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:255',
-            'species'     => 'required|string|max:255',
-            'age'         => 'required|string|max:100',
-            'gender'      => 'required|in:male,female, unknown',
+            'name' => 'required|string|max:255',
+            'species' => 'required|string|max:255',
+            'age' => 'required|string|max:100',
+            'gender' => 'required|in:male,female,unknown',
             'description' => 'required|string',
-            'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'status'      => 'required|in:available,reserved,adopted',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'status' => 'required|in:available,reserved,adopted',
         ]);
 
         if ($request->hasFile('image')) {
