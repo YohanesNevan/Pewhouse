@@ -1,69 +1,64 @@
 <?php
 
+use App\Http\Controllers\AdminAdoptionController;
+use App\Http\Controllers\AdminDonationController;
+use App\Http\Controllers\AdoptionController;
+use App\Http\Controllers\AnimalController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DonationController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\Admin\AnimalController;
-use App\Models\Animal;
-use App\Models\Category;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Landing Page (Guest / Public)
-Route::get('/', function () {
-    $categories = Category::withCount(['animals' => function ($query) {
-        $query->where('status', 'available');
-    }])->get();
+// Halaman Pengunjung (Guest / Public tanpa login)
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/animals', [HomeController::class, 'animals'])->name('public.animals.index');
+Route::get('/animals/{animal}', [HomeController::class, 'showAnimal'])->name('public.animals.show');
+Route::get('/about', [HomeController::class, 'about'])->name('public.about');
 
-    $animals = Animal::with('category')
-        ->where('status', 'available')
-        ->latest()
-        ->take(6)
-        ->get();
+// Halaman Donasi Publik (Terbuka untuk Guest & Adopter)
+Route::get('/donate', [DonationController::class, 'index'])->name('public.donations.index');
+Route::post('/donate', [DonationController::class, 'store'])->name('public.donations.store');
 
-    return view('public.home', compact('categories', 'animals'));
-})->name('home');
+// Dashboard User / Adopter (setelah login)
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
-// Halaman Katalog Hewan
-Route::get('/animals', function () {
-    $categories = Category::all();
-    $animals = Animal::with('category')
-        ->when(request('category'), function ($query, $categoryId) {
-            $query->where('category_id', $categoryId);
-        })
-        ->latest()
-        ->paginate(9);
-
-    return view('public.animals.index', compact('categories', 'animals'));
-})->name('public.animals.index');
-
-// Halaman Detail Hewan
-Route::get('/animals/{animal}', function (Animal $animal) {
-    $animal->load('category');
-    return view('public.animals.show', compact('animal'));
-})->name('public.animals.show');
-
-// Halaman Tentang Kami
-Route::view('/about', 'public.about')->name('public.about');
-
-// Halaman Donasi Publik
-Route::view('/donate', 'public.donations.index')->name('public.donations.index');
-
-// Route Bawaan Breeze (Jangan diubah)
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
+// Profile (semua user login)
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Route untuk Admin
+// Khusus Adopter (Pengajuan Adopsi & Riwayat Donasi)
+Route::middleware(['auth', 'role:adopter'])->group(function () {
+    Route::redirect('/my-adoptions', '/adopter/adoptions')->name('my-adoptions');
+    Route::get('/my-donations', [DonationController::class, 'myDonations'])->name('adopter.donations.index');
+
+    Route::prefix('adopter')->name('adopter.')->group(function () {
+        Route::get('/adoptions/{adoption}/thanks', [AdoptionController::class, 'thanks'])->name('adoptions.thanks');
+        Route::resource('adoptions', AdoptionController::class);
+    });
+});
+
+// Khusus Admin (Dashboard, CRUD Hewan, Screening Adopsi, Verifikasi Donasi)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
 
     Route::resource('animals', AnimalController::class)->except(['show']);
+
+    Route::get('/adoptions', [AdminAdoptionController::class, 'index'])->name('adoptions.index');
+    Route::get('/adoptions/{adoption}', [AdminAdoptionController::class, 'show'])->name('adoptions.show');
+    Route::patch('/adoptions/{adoption}/approve', [AdminAdoptionController::class, 'approve'])->name('adoptions.approve');
+    Route::patch('/adoptions/{adoption}/reject', [AdminAdoptionController::class, 'reject'])->name('adoptions.reject');
+    Route::patch('/adoptions/{adoption}/complete', [AdminAdoptionController::class, 'complete'])->name('adoptions.complete');
+
+    Route::get('/donations', [AdminDonationController::class, 'index'])->name('donations.index');
+    Route::get('/donations/{donation}', [AdminDonationController::class, 'show'])->name('donations.show');
+    Route::patch('/donations/{donation}/verify', [AdminDonationController::class, 'verify'])->name('donations.verify');
+    Route::patch('/donations/{donation}/reject', [AdminDonationController::class, 'reject'])->name('donations.reject');
 });
 
 require __DIR__.'/auth.php';
