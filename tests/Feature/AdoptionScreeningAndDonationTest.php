@@ -272,3 +272,15 @@ test('public catalog renders and adopters cannot access admin screening or donat
     $this->actingAs($adopter)->get(route('admin.adoptions.index'))->assertForbidden();
     $this->actingAs($adopter)->get(route('admin.donations.index'))->assertForbidden();
 });
+
+test('database seeder creates admin with admin role, adopter, categories, and sample animals', function () {
+    $this->seed();
+
+    $admin = User::where('email', 'admin@pewhouse.com')->firstOrFail();
+    $adopter = User::where('email', 'adopter@pewhouse.com')->firstOrFail();
+
+    expect($admin->role)->toBe('admin')
+        ->and($adopter->role)->toBe('adopter')
+        ->and(Category::count())->toBe(5)
+        ->and(Animal::count())->toBe(7);
+});
