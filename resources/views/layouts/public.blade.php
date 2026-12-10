@@ -7,13 +7,17 @@
 
     <title>@yield('title', 'Pewhouse — Adopsi Hewan & Donasi Sukarela')</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-stone-50 text-slate-800 antialiased flex flex-col min-h-screen">
+<body class="bg-cream-50 text-stone-800 font-sans antialiased selection:bg-forest-100 selection:text-forest-900 flex flex-col min-h-screen">
 
     @include('partials.public.navbar')
 
-    <main class="flex-grow">
+    <main class="grow">
         @yield('content')
     </main>
 
