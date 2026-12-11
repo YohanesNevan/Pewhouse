@@ -80,6 +80,9 @@
                                 <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                                     <i class="bi bi-speedometer2 me-2"></i>Dashboard
                                 </a>
+                                <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                                    <i class="bi bi-tags me-2"></i>Kategori Hewan
+                                </a>
                                 <a href="{{ route('admin.animals.index') }}" class="nav-link {{ request()->routeIs('admin.animals.*') ? 'active' : '' }}">
                                     <i class="bi bi-grid me-2"></i>Data Hewan
                                 </a>
