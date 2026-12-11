@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAdoptionController;
 use App\Http\Controllers\AdminDonationController;
 use App\Http\Controllers\AdoptionController;
 use App\Http\Controllers\AnimalController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\HomeController;
@@ -47,6 +48,7 @@ Route::middleware(['auth', 'role:adopter'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
 
+    Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('animals', AnimalController::class)->except(['show']);
 
     Route::get('/adoptions', [AdminAdoptionController::class, 'index'])->name('adoptions.index');
