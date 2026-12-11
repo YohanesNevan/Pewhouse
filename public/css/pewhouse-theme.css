@@ -1,0 +1,308 @@
+/* ==========================================================================
+   Pewhouse — Warm Cream & Espresso Brown Theme (Bootstrap 5.3 Override)
+   ========================================================================== */
+
+:root {
+    /* Core Palette: Krem Kecoklatan */
+    --pew-cream: #F7F1E8;
+    --pew-ivory: #FFFDF9;
+    --pew-sand: #EFE5D7;
+    --pew-sand-hover: #E6D8C5;
+    --pew-border: #E2D5C3;
+
+    --pew-brown: #7A4E2D;
+    --pew-brown-rgb: 122, 78, 45;
+    --pew-brown-dark: #5E3A20;
+    --pew-brown-deeper: #4A2D18;
+    --pew-caramel: #A9744F;
+    --pew-espresso: #2D1E15;
+    --pew-espresso-rgb: 45, 30, 21;
+
+    --pew-ink: #332419;
+    --pew-muted: #766355;
+
+    /* Bootstrap 5 CSS Variable Overrides */
+    --bs-font-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-bg: var(--pew-cream);
+    --bs-body-color: var(--pew-ink);
+    --bs-secondary-color: var(--pew-muted);
+    --bs-border-color: var(--pew-border);
+    --bs-border-color-translucent: rgba(74, 45, 24, 0.12);
+
+    --bs-success: var(--pew-brown);
+    --bs-success-rgb: var(--pew-brown-rgb);
+    --bs-success-text-emphasis: var(--pew-brown-dark);
+    --bs-success-bg-subtle: #F2E7D9;
+    --bs-success-border-subtle: #DECBB4;
+
+    --bs-primary: #5D4738;
+    --bs-primary-rgb: 93, 71, 56;
+
+    --bs-light: var(--pew-cream);
+    --bs-light-rgb: 247, 241, 232;
+    --bs-dark: var(--pew-espresso);
+    --bs-dark-rgb: var(--pew-espresso-rgb);
+
+    --bs-link-color: var(--pew-brown);
+    --bs-link-color-rgb: var(--pew-brown-rgb);
+    --bs-link-hover-color: var(--pew-brown-dark);
+}
+
+body {
+    background-color: var(--pew-cream) !important;
+    color: var(--pew-ink);
+}
+
+/* Surfaces & Cards */
+.bg-light {
+    background-color: var(--pew-cream) !important;
+}
+
+.bg-white {
+    background-color: var(--pew-ivory) !important;
+}
+
+.bg-secondary-subtle {
+    background-color: var(--pew-sand) !important;
+}
+
+.card {
+    background-color: var(--pew-ivory);
+    border-color: var(--pew-border);
+    border-radius: 0.85rem;
+}
+
+.card.shadow-sm {
+    box-shadow: 0 2px 10px rgba(62, 39, 22, 0.06) !important;
+}
+
+.card-header {
+    border-bottom-color: var(--pew-border);
+    border-top-left-radius: 0.85rem !important;
+    border-top-right-radius: 0.85rem !important;
+}
+
+/* Navbar & Dark Footer */
+.navbar.bg-success {
+    background: linear-gradient(135deg, #6E4427 0%, #865734 100%) !important;
+    border-bottom: 1px solid rgba(255, 248, 238, 0.14);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 248, 240, 0.84);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #FFFDF9;
+}
+
+footer.bg-dark {
+    background-color: var(--pew-espresso) !important;
+    color: #F4EAE0 !important;
+}
+
+footer.bg-dark .text-secondary {
+    color: #D5C3B3 !important;
+}
+
+footer.bg-dark a.text-secondary:hover {
+    color: #FFFDF9 !important;
+}
+
+footer.bg-dark .text-success {
+    color: #D9A574 !important;
+}
+
+footer.bg-dark hr.border-secondary {
+    border-color: rgba(235, 218, 200, 0.2) !important;
+}
+
+/* Donation Banner & Solid Brand Cards */
+.card.bg-success {
+    background: linear-gradient(135deg, #6C4225 0%, #8A5B37 100%) !important;
+}
+
+.card.bg-success .text-white-50 {
+    color: rgba(255, 248, 240, 0.86) !important;
+}
+
+/* Sidebar Navigation Pills (Dashboard Admin & Adopter) */
+.nav-pills .nav-link {
+    color: #5A4536;
+    border-radius: 0.6rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: var(--pew-sand);
+    color: var(--pew-brown-dark);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--pew-brown) !important;
+    color: #FFFDF9 !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.55rem;
+}
+
+.btn-success {
+    --bs-btn-color: #FFFDF9;
+    --bs-btn-bg: var(--pew-brown);
+    --bs-btn-border-color: var(--pew-brown);
+    --bs-btn-hover-color: #FFFDF9;
+    --bs-btn-hover-bg: var(--pew-brown-dark);
+    --bs-btn-hover-border-color: var(--pew-brown-dark);
+    --bs-btn-focus-shadow-rgb: var(--pew-brown-rgb);
+    --bs-btn-active-color: #FFFDF9;
+    --bs-btn-active-bg: var(--pew-brown-deeper);
+    --bs-btn-active-border-color: var(--pew-brown-deeper);
+    --bs-btn-disabled-bg: #B59984;
+    --bs-btn-disabled-border-color: #B59984;
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--pew-brown);
+    --bs-btn-border-color: var(--pew-brown);
+    --bs-btn-hover-color: #FFFDF9;
+    --bs-btn-hover-bg: var(--pew-brown);
+    --bs-btn-hover-border-color: var(--pew-brown);
+    --bs-btn-active-color: #FFFDF9;
+    --bs-btn-active-bg: var(--pew-brown-dark);
+    --bs-btn-active-border-color: var(--pew-brown-dark);
+}
+
+.btn-light {
+    --bs-btn-color: var(--pew-ink);
+    --bs-btn-bg: #FFF9F1;
+    --bs-btn-border-color: var(--pew-border);
+    --bs-btn-hover-color: var(--pew-brown-dark);
+    --bs-btn-hover-bg: var(--pew-sand);
+    --bs-btn-hover-border-color: #D5C2AA;
+}
+
+.btn-warning {
+    --bs-btn-color: #3B2714;
+    --bs-btn-bg: #E7B86B;
+    --bs-btn-border-color: #DCA755;
+    --bs-btn-hover-color: #2E1D0E;
+    --bs-btn-hover-bg: #DDA854;
+    --bs-btn-hover-border-color: #CC9542;
+}
+
+.btn-danger {
+    --bs-btn-color: #FFFDF9;
+    --bs-btn-bg: #B4493A;
+    --bs-btn-border-color: #B4493A;
+    --bs-btn-hover-color: #FFFDF9;
+    --bs-btn-hover-bg: #973B2E;
+    --bs-btn-hover-border-color: #8D362A;
+}
+
+/* Badges & Alerts */
+.badge.bg-success {
+    background-color: var(--pew-brown) !important;
+}
+
+.badge.bg-warning {
+    background-color: #E7B86B !important;
+    color: #3B2714 !important;
+}
+
+.badge.bg-danger {
+    background-color: #B4493A !important;
+}
+
+.badge.bg-primary {
+    background-color: #5D4738 !important;
+}
+
+.alert-success {
+    --bs-alert-color: #4F311A;
+    --bs-alert-bg: #F3E8DA;
+    --bs-alert-border-color: #DCC6AC;
+}
+
+.alert-danger {
+    --bs-alert-color: #7A2B21;
+    --bs-alert-bg: #FAEAE7;
+    --bs-alert-border-color: #E9C1BA;
+}
+
+.alert-warning {
+    --bs-alert-color: #634416;
+    --bs-alert-bg: #FBF1DF;
+    --bs-alert-border-color: #EBD3A9;
+}
+
+/* Tables */
+.table {
+    --bs-table-bg: var(--pew-ivory);
+    --bs-table-striped-bg: #FAF5EE;
+    --bs-table-hover-bg: #F3E9DC;
+    --bs-table-border-color: var(--pew-border);
+    color: var(--pew-ink);
+}
+
+.table-success {
+    --bs-table-color: #3E2615;
+    --bs-table-bg: #ECE0D1;
+    --bs-table-border-color: #D8C4AC;
+    --bs-table-striped-bg: #E5D6C4;
+    --bs-table-hover-bg: #DFCEBA;
+}
+
+.table-light {
+    --bs-table-color: #4A3525;
+    --bs-table-bg: #F4ECE1;
+    --bs-table-border-color: var(--pew-border);
+}
+
+/* Forms & Focus Ring */
+.form-control,
+.form-select {
+    background-color: #FFFDF9;
+    border-color: #D7C7B4;
+    color: var(--pew-ink);
+    border-radius: 0.55rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #FFFFFF;
+    border-color: var(--pew-caramel);
+    box-shadow: 0 0 0 0.22rem rgba(122, 78, 45, 0.18);
+}
+
+.form-check-input:checked {
+    background-color: var(--pew-brown);
+    border-color: var(--pew-brown);
+}
+
+/* Pagination */
+.pagination {
+    --bs-pagination-color: var(--pew-brown);
+    --bs-pagination-bg: var(--pew-ivory);
+    --bs-pagination-border-color: var(--pew-border);
+    --bs-pagination-hover-color: var(--pew-brown-dark);
+    --bs-pagination-hover-bg: var(--pew-sand);
+    --bs-pagination-hover-border-color: #D5C2AA;
+    --bs-pagination-active-color: #FFFDF9;
+    --bs-pagination-active-bg: var(--pew-brown);
+    --bs-pagination-active-border-color: var(--pew-brown);
+}
+
+/* Subtle Card Hover for Clickable Cards */
+a.card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+a.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(74, 45, 24, 0.1) !important;
+    border-color: #CFAF92 !important;
+}
