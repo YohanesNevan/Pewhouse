@@ -18,6 +18,12 @@
     --pew-espresso: #2D1E15;
     --pew-espresso-rgb: 45, 30, 21;
 
+    /* High-Contrast CTA Accent: Vibrant Coral / Burnt Orange (Khusus Tombol Utama) */
+    --pew-cta: #E85D2A;
+    --pew-cta-rgb: 232, 93, 42;
+    --pew-cta-hover: #CF4B1B;
+    --pew-cta-active: #B53E14;
+
     --pew-ink: #332419;
     --pew-muted: #766355;
 
@@ -35,8 +41,8 @@
     --bs-success-bg-subtle: #F2E7D9;
     --bs-success-border-subtle: #DECBB4;
 
-    --bs-primary: #5D4738;
-    --bs-primary-rgb: 93, 71, 56;
+    --bs-primary: #226A7A;
+    --bs-primary-rgb: 34, 106, 122;
 
     --bs-light: var(--pew-cream);
     --bs-light-rgb: 247, 241, 232;
@@ -46,6 +52,16 @@
     --bs-link-color: var(--pew-brown);
     --bs-link-color-rgb: var(--pew-brown-rgb);
     --bs-link-hover-color: var(--pew-brown-dark);
+
+    /* Semantic Status Colors (Jelas, Kontras & Harmonis dengan Krem-Coklat) */
+    --pew-status-green: #2E7D52;
+    --pew-status-green-dark: #23613F;
+    --pew-status-teal: #226A7A;
+    --pew-status-amber: #F0B429;
+    --pew-status-amber-text: #B8740A;
+    --pew-status-red: #C83E37;
+    --pew-status-red-dark: #A6302A;
+    --pew-status-slate: #64707D;
 }
 
 body {
@@ -145,35 +161,67 @@ footer.bg-dark hr.border-secondary {
     color: #FFFDF9 !important;
 }
 
-/* Buttons */
+/* Buttons — Aksen Vibrant Coral HANYA untuk Tombol Utama (CTA) */
 .btn {
-    border-radius: 0.55rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 .btn-success {
-    --bs-btn-color: #FFFDF9;
-    --bs-btn-bg: var(--pew-brown);
-    --bs-btn-border-color: var(--pew-brown);
-    --bs-btn-hover-color: #FFFDF9;
-    --bs-btn-hover-bg: var(--pew-brown-dark);
-    --bs-btn-hover-border-color: var(--pew-brown-dark);
-    --bs-btn-focus-shadow-rgb: var(--pew-brown-rgb);
-    --bs-btn-active-color: #FFFDF9;
-    --bs-btn-active-bg: var(--pew-brown-deeper);
-    --bs-btn-active-border-color: var(--pew-brown-deeper);
-    --bs-btn-disabled-bg: #B59984;
-    --bs-btn-disabled-border-color: #B59984;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--pew-cta);
+    --bs-btn-border-color: var(--pew-cta);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--pew-cta-hover);
+    --bs-btn-hover-border-color: var(--pew-cta-hover);
+    --bs-btn-focus-shadow-rgb: var(--pew-cta-rgb);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--pew-cta-active);
+    --bs-btn-active-border-color: var(--pew-cta-active);
+    --bs-btn-disabled-bg: #E5A58D;
+    --bs-btn-disabled-border-color: #E5A58D;
+    box-shadow: 0 3px 10px rgba(232, 93, 42, 0.25);
 }
 
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(232, 93, 42, 0.34);
+}
+
+.btn-success:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(232, 93, 42, 0.22);
+}
+
+/* Tombol Sekunder Tetap Coklat Kalem agar Tombol Utama Makin Menonjol */
 .btn-outline-success {
     --bs-btn-color: var(--pew-brown);
-    --bs-btn-border-color: var(--pew-brown);
+    --bs-btn-border-color: #C7B299;
+    --bs-btn-bg: rgba(255, 253, 249, 0.7);
     --bs-btn-hover-color: #FFFDF9;
     --bs-btn-hover-bg: var(--pew-brown);
     --bs-btn-hover-border-color: var(--pew-brown);
     --bs-btn-active-color: #FFFDF9;
     --bs-btn-active-bg: var(--pew-brown-dark);
     --bs-btn-active-border-color: var(--pew-brown-dark);
+}
+
+/* Tombol CTA di Navbar Publik & Banner Donasi (kecualikan dropdown profil) */
+.navbar.bg-success .btn-light:not(.dropdown-toggle),
+.card.bg-success .btn-light {
+    background-color: var(--pew-cta) !important;
+    border-color: var(--pew-cta) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(34, 15, 5, 0.22);
+}
+
+.navbar.bg-success .btn-light:not(.dropdown-toggle):hover,
+.card.bg-success .btn-light:hover {
+    background-color: var(--pew-cta-hover) !important;
+    border-color: var(--pew-cta-hover) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
 }
 
 .btn-light {
@@ -186,57 +234,90 @@ footer.bg-dark hr.border-secondary {
 }
 
 .btn-warning {
-    --bs-btn-color: #3B2714;
-    --bs-btn-bg: #E7B86B;
-    --bs-btn-border-color: #DCA755;
-    --bs-btn-hover-color: #2E1D0E;
-    --bs-btn-hover-bg: #DDA854;
-    --bs-btn-hover-border-color: #CC9542;
+    --bs-btn-color: #3A2506;
+    --bs-btn-bg: #F0B429;
+    --bs-btn-border-color: #E2A318;
+    --bs-btn-hover-color: #2B1B04;
+    --bs-btn-hover-bg: #E2A318;
+    --bs-btn-hover-border-color: #CE9110;
 }
 
 .btn-danger {
     --bs-btn-color: #FFFDF9;
-    --bs-btn-bg: #B4493A;
-    --bs-btn-border-color: #B4493A;
+    --bs-btn-bg: var(--pew-status-red);
+    --bs-btn-border-color: var(--pew-status-red);
     --bs-btn-hover-color: #FFFDF9;
-    --bs-btn-hover-bg: #973B2E;
-    --bs-btn-hover-border-color: #8D362A;
+    --bs-btn-hover-bg: var(--pew-status-red-dark);
+    --bs-btn-hover-border-color: var(--pew-status-red-dark);
 }
 
-/* Badges & Alerts */
+.btn-primary {
+    --bs-btn-color: #FFFDF9;
+    --bs-btn-bg: var(--pew-status-teal);
+    --bs-btn-border-color: var(--pew-status-teal);
+    --bs-btn-hover-color: #FFFDF9;
+    --bs-btn-hover-bg: #1A5461;
+    --bs-btn-hover-border-color: #164954;
+}
+
+/* Semantic Status Badges (Warna Spesifik & Jelas agar Tidak Menyatu dengan Tema Coklat) */
 .badge.bg-success {
-    background-color: var(--pew-brown) !important;
+    background-color: var(--pew-status-green) !important;
+    color: #FFFFFF !important;
 }
 
 .badge.bg-warning {
-    background-color: #E7B86B !important;
-    color: #3B2714 !important;
+    background-color: var(--pew-status-amber) !important;
+    color: #3A2506 !important;
 }
 
 .badge.bg-danger {
-    background-color: #B4493A !important;
+    background-color: var(--pew-status-red) !important;
+    color: #FFFFFF !important;
 }
 
 .badge.bg-primary {
-    background-color: #5D4738 !important;
+    background-color: var(--pew-status-teal) !important;
+    color: #FFFFFF !important;
 }
 
+.badge.bg-secondary {
+    background-color: var(--pew-status-slate) !important;
+    color: #FFFFFF !important;
+}
+
+/* Teks Semantik yang Tetap Tajam di Atas Latar Krem */
+.text-warning {
+    color: var(--pew-status-amber-text) !important;
+}
+
+.text-danger {
+    color: var(--pew-status-red) !important;
+}
+
+/* Semantic Alerts (Notifikasi Sukses, Info, Peringatan, Error) */
 .alert-success {
-    --bs-alert-color: #4F311A;
-    --bs-alert-bg: #F3E8DA;
-    --bs-alert-border-color: #DCC6AC;
+    --bs-alert-color: #1D5636;
+    --bs-alert-bg: #E6F4EC;
+    --bs-alert-border-color: #B4DEC6;
 }
 
-.alert-danger {
-    --bs-alert-color: #7A2B21;
-    --bs-alert-bg: #FAEAE7;
-    --bs-alert-border-color: #E9C1BA;
+.alert-info {
+    --bs-alert-color: #1B5366;
+    --bs-alert-bg: #E8F4F8;
+    --bs-alert-border-color: #B3D9E6;
 }
 
 .alert-warning {
-    --bs-alert-color: #634416;
-    --bs-alert-bg: #FBF1DF;
-    --bs-alert-border-color: #EBD3A9;
+    --bs-alert-color: #734D08;
+    --bs-alert-bg: #FEF6E4;
+    --bs-alert-border-color: #F0CF85;
+}
+
+.alert-danger {
+    --bs-alert-color: #8B231D;
+    --bs-alert-bg: #FDECEB;
+    --bs-alert-border-color: #F0B9B5;
 }
 
 /* Tables */
